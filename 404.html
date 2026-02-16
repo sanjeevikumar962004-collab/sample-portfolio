@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        .error-code {
+            font-size: clamp(6rem, 20vw, 20rem);
+            /* Slightly smaller max size */
+            font-weight: 800;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            /* Start hidden for animation */
+        }
+
+        .error-message {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            opacity: 0;
+            /* Start hidden */
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10000;
+            /* Extremely high z-index */
+            background: transparent;
+            opacity: 0;
+            /* Start hidden */
+            cursor: pointer;
+        }
+
+        .home-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div class="error-code">404</div>
+    <div class="error-message">Lost in the void</div>
+    <a href="index.html" class="home-btn">Return to Home</a>
+
+    <script>
+        // Force opacity to 1 if GSAP fails
+        setTimeout(() => {
+            document.querySelector('.home-btn').style.opacity = 1;
+        }, 2000);
+
+        // Standard GSAP Animation
+        gsap.to(".error-code", { y: -20, opacity: 1, duration: 1.5, ease: "power4.out" });
+        gsap.to(".error-message", { y: -10, opacity: 1, duration: 1.5, delay: 0.2, ease: "power4.out" });
+        gsap.to(".home-btn", { y: -10, opacity: 1, duration: 1.5, delay: 0.4, ease: "power4.out" });
+    </script>
+
+</body>
+
+</html>
