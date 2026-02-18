@@ -662,6 +662,12 @@
             z-index: 10;
         }
 
+        .footer-nav {
+            display: flex;
+            gap: 4rem;
+            z-index: 10;
+        }
+
         .social-link {
             color: #fff;
             text-decoration: none;
@@ -840,6 +846,220 @@
                 gap: 2rem;
             }
         }
+
+        /* --- SPOTLIGHT PORTFOLIO SECTION --- */
+        .spotlight-section {
+            background-color: #111;
+            padding: 10rem 5%;
+            position: relative;
+            overflow: hidden;
+            cursor: none;
+            /* Hide default cursor */
+        }
+
+        /* Grain Overlay for Section */
+        .spotlight-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .spotlight-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8rem;
+        }
+
+        .spotlight-card {
+            position: relative;
+            width: 70%;
+            /* Reduced width to show alignment */
+            height: 550px;
+            max-width: 1000px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Zig-Zag Layout */
+        .spotlight-card:nth-child(even) {
+            margin-left: auto;
+            /* Push to right */
+        }
+
+        .spotlight-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Layer 1: Black & White (Bottom) */
+        /* Layer 1: Black & White (Bottom) */
+        .layer-bw {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1) brightness(0.6);
+            /* Darker B&W */
+            transition: transform 0.6s ease-out;
+        }
+
+        /* Layer 2: Color (Top) - Full Reveal */
+        .layer-color {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            /* Hidden by default */
+            transition: opacity 0.5s ease;
+            filter: saturate(1.1);
+        }
+
+        .spotlight-card:hover .layer-color {
+            opacity: 1;
+        }
+
+        .spotlight-card:hover .layer-bw,
+        .spotlight-card:hover .layer-color {
+            transform: scale(1.02);
+        }
+
+        /* Content Positioning */
+        .spotlight-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            /* Let mouse pass through to image */
+            z-index: 20;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            /* Align content to bottom */
+        }
+
+        .spotlight-badge {
+            position: absolute;
+            top: 3rem;
+            left: 3rem;
+            background: #fff;
+            color: #000;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .spotlight-title {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            font-size: clamp(3rem, 6vw, 6rem);
+            /* Adjusted scaling */
+            font-weight: 800;
+            line-height: 0.9;
+            text-transform: uppercase;
+            color: #fff;
+            mix-blend-mode: difference;
+            /* Ensures visibility on light/dark */
+        }
+
+        .spotlight-icon {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            font-size: 2rem;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            display: none;
+            /* Hidden until entering section */
+        }
+
+        /* Responsive Styles for Spotlight Section */
+        @media (max-width: 768px) {
+            .spotlight-section {
+                padding: 5rem 5%;
+            }
+
+            .spotlight-container {
+                gap: 4rem;
+            }
+
+            .spotlight-card {
+                width: 100%;
+                height: 400px;
+                margin-left: 0 !important;
+                /* Reset zig-zag */
+            }
+
+            .spotlight-title {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+                bottom: 2rem;
+                left: 2rem;
+            }
+
+            .spotlight-badge {
+                top: 2rem;
+                left: 2rem;
+            }
+
+            .spotlight-icon {
+                bottom: 2rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            /* Disable custom cursor on touch devices */
+            .custom-cursor {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -916,6 +1136,55 @@
         </div>
     </section>
 
+    <!-- NEW: Spotlight Portfolio Section -->
+    <section class="spotlight-section">
+        <div class="spotlight-container">
+
+            <!-- Card 1 -->
+            <div class="spotlight-card">
+                <div class="spotlight-image-wrapper">
+                    <!-- Lorem Picsum random tech/urban images -->
+                    <img src="./app dev 2.webp" class="layer-bw" alt="Urban Project BW">
+                    <img src="./app dev 2.webp" class="layer-color" alt="Urban Project Color">
+                </div>
+                <div class="spotlight-content">
+                    <span class="spotlight-badge">STUDIO • 2024</span>
+                    <h3 class="spotlight-title">App<br>Development</h3>
+                    <div class="spotlight-icon">↗</div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="spotlight-card">
+                <div class="spotlight-image-wrapper">
+                    <img src="./web dev 2.webp" class="layer-bw" alt="Nature Project BW">
+                    <img src="./web dev 2.webp" class="layer-color" alt="Nature Project Color">
+                </div>
+                <div class="spotlight-content">
+                    <span class="spotlight-badge">FREELANCE • 2025</span>
+                    <h3 class="spotlight-title">Web<br>Development</h3>
+                    <div class="spotlight-icon">↗</div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="spotlight-card">
+                <div class="spotlight-image-wrapper">
+                    <img src="./ui.webp" class="layer-bw" alt="Architecture Project BW">
+                    <img src="./ui.webp" class="layer-color" alt="Architecture Project Color">
+                </div>
+                <div class="spotlight-content">
+                    <span class="spotlight-badge">AGENCY • 2024</span>
+                    <h3 class="spotlight-title">UI<br>Design</h3>
+                    <div class="spotlight-icon">↗</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Custom Cursor Element -->
+    <div class="custom-cursor"></div>
+
     <!-- Projects Section -->
     <section class="projects-section" id="projects">
         <div class="projects-header">
@@ -986,6 +1255,13 @@
 
             <div class="footer-bottom">
                 <div class="left-text">Feel free to connect with me on social Medias</div>
+
+                <div class="footer-nav">
+                    <a href="index.html" class="social-link">Home</a>
+                    <a href="#about" class="social-link">About</a>
+                    <a href="#contact" class="social-link">Contact</a>
+                </div>
+
                 <div class="social-links">
                     <a href="./404.html" class="social-link">Instagram</a>
                     <a href="./404.html" class="social-link">Twitter</a>
@@ -1275,7 +1551,7 @@
         });
 
         // Global Redirection Logic (Modified to exclude menu toggle)
-        const interactiveElements = document.querySelectorAll('a, .project-card, .magnetic-btn, .message-btn, .social-link, .freelance-pill, .scroll-indicator');
+        const interactiveElements = document.querySelectorAll('a, .project-card, .magnetic-btn, .message-btn, .social-link, .freelance-pill, .scroll-indicator, .spotlight-card');
 
         interactiveElements.forEach(element => {
             element.addEventListener('click', (e) => {
@@ -1285,6 +1561,44 @@
                 window.location.href = '404.html';
             });
         });
+
+        // --- Spotlight Section Logic ---
+        const spotlightSection = document.querySelector('.spotlight-section');
+        const spotlightCards = document.querySelectorAll('.spotlight-card');
+        const customCursor = document.querySelector('.custom-cursor');
+
+        if (spotlightSection && customCursor) {
+
+            // Cursor Visibility Logic
+            spotlightSection.addEventListener('mouseenter', () => {
+                customCursor.style.display = 'block';
+                document.body.style.cursor = 'none'; // Ensure default is hidden
+            });
+
+            spotlightSection.addEventListener('mouseleave', () => {
+                customCursor.style.display = 'none';
+                document.body.style.cursor = 'auto';
+            });
+
+            // Smooth Cursor Movement
+            spotlightSection.addEventListener('mousemove', (e) => {
+                gsap.to(customCursor, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.1,
+                    ease: "power2.out"
+                });
+            });
+
+            // Flashlight Effect Removed - Simple Hover Effect Now
+            // Kept listener skeleton if we want to re-add mouse effects later, 
+            // but for now the CSS handles the full reveal.
+            /*
+            spotlightCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => { ... });
+            }); 
+            */
+        }
 
     </script>
 </body>
